@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in · Helpdesk Ticketing</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="brand">Helpdesk<span>Desk</span></div>
+    <p class="subtitle">Sign in to the support console</p>
+    <% if (error) { %><div class="alert"><%= error %></div><% } %>
+    <form method="POST" action="/login">
+      <label>Email<input type="email" name="email" required autofocus /></label>
+      <label>Password<input type="password" name="password" required /></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+</body>
+</html>

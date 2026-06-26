@@ -1,0 +1,51 @@
+<section class="page-head">
+  <h1>Ticket #<%= ticket.id %></h1>
+  <p class="muted"><%= ticket.subject %></p>
+</section>
+
+<div class="grid">
+  <div class="card span-2">
+    <div class="card-head"><h2>Details</h2></div>
+    <dl class="detail">
+      <dt>Status</dt><dd><span class="badge badge-<%= ticket.status %>"><%= ticket.status %></span></dd>
+      <dt>Priority</dt><dd><%= ticket.priority %></dd>
+      <dt>Team</dt><dd><%= ticket.Team ? ticket.Team.name : ticket.teamId %></dd>
+      <dt>Requester</dt><dd><%= ticket.requesterEmail %></dd>
+      <dt>Escalation level</dt><dd><%= ticket.escalationLevel %></dd>
+    </dl>
+    <p><%= ticket.description %></p>
+    <div class="actions">
+      <button class="btn" data-action="force-close" data-id="<%= ticket.id %>">Force close</button>
+      <button class="btn" data-action="escalate" data-id="<%= ticket.id %>">Escalate</button>
+    </div>
+  </div>
+
+  <div class="card span-2">
+    <div class="card-head"><h2>Comments</h2></div>
+    <ul class="comments">
+      <% comments.forEach(function (c) { %>
+        <li class="comment <%= c.visibility %>">
+          <span class="tag"><%= c.visibility %></span>
+          <%= c.body %>
+          <a class="link comment-permalink" href="#" data-comment="<%= c.id %>">#<%= c.id %></a>
+        </li>
+      <% }); %>
+    </ul>
+    <div class="status" id="comment-result"></div>
+    <form class="comment-form" data-ticket="<%= ticket.id %>">
+      <textarea name="body" placeholder="Add a comment" required></textarea>
+      <label class="inline"><input type="checkbox" name="internal" /> Internal note</label>
+      <button class="btn" type="submit">Add comment</button>
+    </form>
+  </div>
+
+  <div class="card span-2">
+    <div class="card-head"><h2>Attachments</h2></div>
+    <ul class="feed" id="ticket-attachments" data-ticket="<%= ticket.id %>"><li class="muted">Loading…</li></ul>
+    <form class="attachment-form" id="attachment-upload" data-ticket="<%= ticket.id %>">
+      <input type="file" name="file" />
+      <button class="btn" type="submit">Upload</button>
+    </form>
+    <p class="status" id="upload-status"></p>
+  </div>
+</div>

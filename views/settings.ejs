@@ -1,0 +1,15 @@
+<section class="page-head">
+  <h1>SLA settings</h1>
+  <p class="muted">Service level targets applied across all teams.</p>
+</section>
+
+<div class="card">
+  <form class="form" id="sla-form">
+    <% var map = {}; settings.forEach(function (s) { map[s.key] = s.value; }); %>
+    <label>First response (minutes)<input type="number" name="firstResponseMinutes" value="<%= map['sla.firstResponseMinutes'] %>" /></label>
+    <label>Resolution (hours)<input type="number" name="resolutionHours" value="<%= map['sla.resolutionHours'] %>" /></label>
+    <label>Escalation threshold<input type="number" name="escalationThreshold" value="<%= map['sla.escalationThreshold'] %>" /></label>
+    <button class="btn" type="submit">Save SLA</button>
+  </form>
+  <p class="status" id="sla-status"></p>
+</div>

@@ -1,0 +1,63 @@
+<section class="page-head">
+  <h1>Agents</h1>
+  <p class="muted">Directory of support staff and account provisioning.</p>
+</section>
+
+<div class="grid">
+  <div class="card span-2">
+    <div class="card-head"><h2>Directory</h2></div>
+    <table class="table">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Team</th><th>Active</th></tr></thead>
+      <tbody>
+        <% agents.forEach(function (a) { %>
+          <tr>
+            <td><%= a.id %></td>
+            <td><a class="link" href="#" data-agent="<%= a.id %>"><%= a.name %></a></td>
+            <td><%= a.email %></td>
+            <td><%= a.role %></td>
+            <td><%= a.teamId %></td>
+            <td><%= a.active ? 'yes' : 'no' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>New agent</h2></div>
+    <form class="form" id="agent-form">
+      <label>Name<input type="text" name="name" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label>Password<input type="text" name="password" value="Welcome!234" /></label>
+      <label>Role
+        <select name="role">
+          <option value="agent">agent</option>
+          <option value="supervisor">supervisor</option>
+          <option value="admin">admin</option>
+        </select>
+      </label>
+      <label>Team
+        <select name="teamId">
+          <% teams.forEach(function (t) { %><option value="<%= t.id %>"><%= t.name %></option><% }); %>
+        </select>
+      </label>
+      <button class="btn" type="submit">Create agent</button>
+    </form>
+    <p class="status" id="agent-status"></p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Credentials &amp; security</h2></div>
+    <form class="form" id="credentials-form">
+      <label>Agent ID<input type="number" name="id" value="1" /></label>
+      <label>New password (reset)<input type="text" name="password" value="Reset!234" /></label>
+      <div class="actions">
+        <button class="btn" type="button" data-cred="reset-password">Reset password</button>
+        <button class="btn" type="button" data-cred="mfa">Reset MFA</button>
+        <button class="btn" type="button" data-cred="api-token">Rotate API token</button>
+        <button class="btn" type="button" data-cred="impersonate">Sign in as</button>
+      </div>
+    </form>
+    <pre class="status" id="credentials-status"></pre>
+  </div>
+</div>

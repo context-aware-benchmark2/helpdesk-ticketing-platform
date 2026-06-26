@@ -1,0 +1,17 @@
+<section class="page-head">
+  <h1>My profile</h1>
+  <p class="muted">Update your contact details.</p>
+</section>
+
+<div class="card">
+  <form class="form" id="profile-form">
+    <label>Name<input type="text" name="name" value="<%= agent.name %>" /></label>
+    <label>Email<input type="email" name="email" value="<%= agent.email %>" /></label>
+    <div class="readonly">
+      <span>Role: <strong><%= agent.role %></strong></span>
+      <span>Team: <strong><%= agent.teamId %></strong></span>
+    </div>
+    <button class="btn" type="submit">Save changes</button>
+  </form>
+  <p class="status" id="profile-status"></p>
+</div>

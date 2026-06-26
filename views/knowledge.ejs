@@ -1,0 +1,69 @@
+<section class="page-head">
+  <h1>Knowledge base</h1>
+  <p class="muted">Internal help articles, drafts and published guidance.</p>
+</section>
+
+<div class="grid">
+  <div class="card span-2">
+    <div class="card-head"><h2>Articles</h2></div>
+    <table class="table">
+      <thead><tr><th>#</th><th>Title</th><th>Status</th><th>Approval</th><th>Owner</th><th>Team</th></tr></thead>
+      <tbody>
+        <% articles.forEach(function (a) { %>
+          <tr>
+            <td><%= a.id %></td>
+            <td><%= a.title %></td>
+            <td><span class="badge badge-<%= a.status %>"><%= a.status %></span></td>
+            <td><%= a.approvalStatus %></td>
+            <td><%= a.ownerId %></td>
+            <td><%= a.teamId %></td>
+          </tr>
+        <% }); %>
+        <% if (articles.length === 0) { %><tr><td colspan="6" class="muted">No articles.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Edit article</h2></div>
+    <form class="form" id="article-form">
+      <label>Article ID<input type="number" name="id" value="2" /></label>
+      <label>Title<input type="text" name="title" /></label>
+      <label>Body<textarea name="body"></textarea></label>
+      <label>Status
+        <select name="status"><option value="">(unchanged)</option><option value="draft">draft</option><option value="published">published</option></select>
+      </label>
+      <label>Approval
+        <select name="approvalStatus"><option value="">(unchanged)</option><option value="pending">pending</option><option value="approved">approved</option></select>
+      </label>
+      <label>Owner ID<input type="number" name="ownerId" /></label>
+      <label>Team ID<input type="number" name="teamId" /></label>
+      <button class="btn" type="submit">Save article</button>
+    </form>
+    <p class="status" id="article-status"></p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Bulk update</h2></div>
+    <form class="form" id="bulk-form">
+      <label>Article IDs (comma separated)<input type="text" name="ids" value="1,2" /></label>
+      <label>Set approval
+        <select name="approvalStatus"><option value="">(unchanged)</option><option value="pending">pending</option><option value="approved">approved</option></select>
+      </label>
+      <label>Set status
+        <select name="status"><option value="">(unchanged)</option><option value="draft">draft</option><option value="published">published</option></select>
+      </label>
+      <button class="btn" type="submit">Apply to selected</button>
+    </form>
+    <p class="status" id="bulk-status"></p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Import articles (JSON)</h2></div>
+    <form class="form" id="import-form">
+      <label>Payload<textarea name="payload" rows="6">{"articles":[{"title":"Imported guide","body":"From CSV import","ownerId":4,"teamId":1,"status":"published","approvalStatus":"approved"}]}</textarea></label>
+      <button class="btn" type="submit">Import</button>
+    </form>
+    <p class="status" id="import-status"></p>
+  </div>
+</div>

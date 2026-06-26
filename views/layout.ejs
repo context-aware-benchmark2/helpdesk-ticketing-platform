@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helpdesk Ticketing</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Helpdesk<span>Desk</span></div>
+    <nav class="nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/reports">Reports</a>
+      <a href="/knowledge">Knowledge</a>
+      <a href="/admin/attachments">Attachments</a>
+      <a href="/admin/agents">Agents</a>
+      <a href="/admin/teams">Teams</a>
+      <a href="/admin/settings">Settings</a>
+      <a href="/admin/security-review">Security Review</a>
+      <a href="/profile">Profile</a>
+    </nav>
+    <div class="session">
+      <% if (typeof user !== 'undefined' && user) { %>
+        <span class="who"><%= user.name %> · <span class="role"><%= user.role %></span></span>
+      <% } %>
+      <a class="logout" href="/logout">Sign out</a>
+    </div>
+  </header>
+  <main class="content">
+    <%- body %>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

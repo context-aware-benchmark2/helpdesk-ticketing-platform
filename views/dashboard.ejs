@@ -1,0 +1,45 @@
+<section class="page-head">
+  <h1>Ticket queue</h1>
+  <p class="muted">Tickets routed to your team and assignments.</p>
+</section>
+
+<div class="grid">
+  <div class="card span-2">
+    <div class="card-head"><h2>Open work</h2></div>
+    <table class="table">
+      <thead>
+        <tr><th>#</th><th>Subject</th><th>Status</th><th>Priority</th><th>Team</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% tickets.forEach(function (t) { %>
+          <tr>
+            <td><%= t.id %></td>
+            <td><%= t.subject %></td>
+            <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
+            <td><%= t.priority %></td>
+            <td><%= t.teamId %></td>
+            <td><a class="link" href="/tickets/<%= t.id %>">Open</a></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card span-2">
+    <div class="card-head"><h2>Notifications</h2></div>
+    <ul class="feed">
+      <% notifications.forEach(function (n) { %>
+        <li class="<%= n.read ? 'read' : 'unread' %>">
+          <span><%= n.message %></span>
+          <% if (n.commentId) { %>
+            <a class="link" href="#" data-note-comment data-ticket="<%= n.ticketId %>" data-comment="<%= n.commentId %>">View note</a>
+          <% } else if (n.ticketId) { %>
+            <a class="link" href="#" data-note-ticket data-team="<%= user.teamId %>" data-ticket="<%= n.ticketId %>">View ticket</a>
+          <% } %>
+        </li>
+      <% }); %>
+      <% if (notifications.length === 0) { %><li class="muted">No notifications.</li><% } %>
+    </ul>
+    <div class="status" id="note-result"></div>
+  </div>
+</div>

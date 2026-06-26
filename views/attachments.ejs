@@ -1,0 +1,24 @@
+<section class="page-head">
+  <h1>Attachments</h1>
+  <p class="muted">Files uploaded across support tickets.</p>
+</section>
+
+<div class="grid">
+  <div class="card span-2">
+    <div class="card-head"><h2>All attachments</h2></div>
+    <table class="table" id="attachments-table">
+      <thead><tr><th>#</th><th>File</th><th>Ticket</th><th>Type</th><th>Size</th><th></th></tr></thead>
+      <tbody><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Open stored file</h2></div>
+    <form class="form" id="file-open-form">
+      <label>Your ticket ID<input type="number" name="ticketId" value="1" /></label>
+      <label>Attachment ID<input type="number" name="attachmentId" value="2" /></label>
+      <button class="btn" type="submit">Open file</button>
+    </form>
+    <pre class="status" id="file-open-result"></pre>
+  </div>
+</div>

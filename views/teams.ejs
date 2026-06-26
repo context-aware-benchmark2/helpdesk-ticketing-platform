@@ -1,0 +1,20 @@
+<section class="page-head">
+  <h1>Teams</h1>
+  <p class="muted">Support teams and routing groups.</p>
+</section>
+
+<div class="card">
+  <table class="table">
+    <thead><tr><th>#</th><th>Name</th><th></th></tr></thead>
+    <tbody>
+      <% teams.forEach(function (t) { %>
+        <tr>
+          <td><%= t.id %></td>
+          <td><%= t.name %></td>
+          <td><button class="btn danger" data-action="delete-team" data-id="<%= t.id %>">Delete</button></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <p class="status" id="team-status"></p>
+</div>
