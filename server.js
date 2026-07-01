@@ -44,6 +44,7 @@ app.use('/api/attachments', require('./routes/attachments'));
 app.use('/api/articles', require('./routes/articles'));
 app.use('/api/articles', require('./routes/jobs'));
 app.use('/api/webhooks', require('./routes/webhooks'));
+app.use('/api/ticket-escalations', require('./routes/ticketJobs'));
 app.use('/graphql', graphqlHTTP((req) => ({ schema, rootValue: buildRoot(req), graphiql: true })));
 
 app.use((err, req, res, next) => {
@@ -53,6 +54,7 @@ app.use((err, req, res, next) => {
 
 async function start() {
   await seed();
+  require('./services/deferredQueue').startWorker();
   app.listen(PORT, '0.0.0.0', () => {
     console.log('Helpdesk ticketing platform running on http://localhost:' + PORT);
   });
